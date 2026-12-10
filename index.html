@@ -1016,6 +1016,43 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 const VAGAS = [
   {
     destaque: true,
+    publicada: "2026-12-10T11:00:00-03:00",
+    slug: "assistente-departamento-pessoal",   // link direto: black.foradacaixacarreiras.com.br/vagas/assistente-departamento-pessoal
+    titulo: "Assistente de Departamento Pessoal",
+    chamada: "Vaga júnior em empresa parceira, híbrida, com 1 encontro presencial por semana em Pinheiros (SP).",
+    tipo: "Júnior",
+    onde: "Empresa parceira · Pinheiros, São Paulo",
+    paraQuem: "Nível júnior, com vivência em rotinas de DP",
+    modelo: "Híbrido, com 1 encontro presencial por semana",
+    salario: "De R$ 2.500 a R$ 3.500",
+    atividades: [
+      "Admissões, rescisões e documentação trabalhista",
+      "Apoio no fechamento da folha de pagamento",
+      "Controle de ponto e administração de benefícios"
+    ],
+    detalhes: {
+      intro: "Empresa parceira do Fora da Caixa Black busca Assistente de Departamento Pessoal para apoiar as rotinas de DP, em modelo híbrido, com 1 encontro presencial por semana em Pinheiros (SP).",
+      fatos: [["Nível","Júnior"],["Salário","De R$ 2.500 a R$ 3.500"],["Modelo","Híbrido, 1 dia presencial por semana"],["Local","Pinheiros, São Paulo"]],
+      secoes: [
+        { titulo: "Atividades", itens: [
+          "Conduzir admissões e rescisões, com a conferência e o arquivo da documentação.",
+          "Apoiar o fechamento da folha de pagamento e o lançamento de eventos.",
+          "Tratar o ponto eletrônico, as férias e os afastamentos.",
+          "Administrar benefícios, como vale-transporte, vale-refeição e plano de saúde.",
+          "Atender os colaboradores em dúvidas sobre DP."
+        ]},
+        { titulo: "Requisitos", itens: [
+          "Experiência anterior com rotinas de Departamento Pessoal, inclusive como estágio ou assistente.",
+          "Graduação completa ou em andamento em RH, Administração, Contabilidade ou áreas afins.",
+          "Organização, atenção aos detalhes e sigilo com informações.",
+          "Disponibilidade para ir a Pinheiros (SP) uma vez por semana.",
+          "Diferencial: conhecimento em sistemas de folha e ponto e noções de legislação trabalhista."
+        ]}
+      ]
+    }
+  },
+  {
+    destaque: true,
     publicada: "2026-11-06T15:45:00-03:00",
     slug: "estagio-comunicacao",   // link direto: black.foradacaixacarreiras.com.br/vagas/estagio-comunicacao
     titulo: "Estágio em Comunicação",
@@ -1134,7 +1171,7 @@ const VAGAS = [
     card.append(el("h3",null,v.titulo));
     if(v.onde) card.append(el("p","where",v.onde));
     const facts = el("div","vd-facts");
-    [["Para quem",v.paraQuem],["Modelo",v.modelo],["Horário",v.horario]].forEach(([k,val])=>{ if(!val) return; const d=el("div"); d.append(el("span",null,k), el("b",null,val)); facts.append(d); });
+    [["Para quem",v.paraQuem],["Modelo",v.modelo],["Horário",v.horario],["Salário",v.salario]].forEach(([k,val])=>{ if(!val) return; const d=el("div"); d.append(el("span",null,k), el("b",null,val)); facts.append(d); });
     if(facts.children.length) card.append(facts);
     if(v.atividades){ const ul=el("ul"); v.atividades.forEach(a=>ul.append(el("li",null,a))); card.append(ul); }
     const acoes = el("div","vd-acoes");
